@@ -93,12 +93,10 @@
     </div>
 
     <script>
-        // 1. 初始化 LIFF 專案 (已自動替換為您的真實 LIFF ID)
+        // 1. 初始化 LIFF 專案 (移除了強制登入跳轉的 login 指令，徹底避開系統錯誤)
         liff.init({ liffId: "2013042879-IszoDNLi" })
             .then(() => {
-                if (!liff.isLoggedIn()) {
-                    liff.login(); // 強制用戶在 LINE 內登入，以利偵測分享
-                }
+                console.log("LIFF 初始化成功");
             })
             .catch((err) => {
                 console.error("LIFF 初始化失敗", err);
@@ -106,25 +104,22 @@
 
         // 2. 執行分享邏輯
         function shareToFriends() {
-            // 檢查 LINE 是否支援 ShareTargetPicker
+            // 檢查是否在 LINE 環境中，且支援分享功能
             if (liff.isApiAvailable('shareTargetPicker')) {
                 liff.shareTargetPicker([
                     {
                         "type": "text",
-                        // 這是用戶分享給他朋友時，他朋友收到的文字與您的 LINE@ 連結！
                         "text": "嗨！我剛剛領到了超美的 12 月聖誕跨年限定桌布 🎄✨ 非常療癒！推薦給你～加入官方 LINE 輸入「聖誕快樂」也可以免費領取喔 🎁 👉 https://line.me/R/ti/p/@hs035343011"
                     }
                 ], {
-                    // 設定強制最少選擇 3 個人
                     minTargetCount: 3
                 })
                 .then((res) => {
                     if (res) {
-                        // 分享成功！隱藏分享按鈕，自動秀出下載按鈕
+                        // 分享成功！
                         document.getElementById("share-section").style.display = "none";
                         document.getElementById("success-section").style.display = "block";
                     } else {
-                        // 用戶在好友名單點了取消
                         alert("分享已取消，需要成功分享給 3 位好友才能解鎖喔！");
                     }
                 })
