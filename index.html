@@ -1,239 +1,392 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎄 聖誕限定「就業服務神隊友」治癒桌布免費領取 🎁</title>
-    <!-- 引入 LINE 官方 LIFF SDK -->
-    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f7f5f0; /* 米色溫暖背景 */
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-            text-align: center;
-        }
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            max-width: 450px;
-            width: 100%;
-        }
-        h2 {
-            color: #2d5a27; /* 墨綠色 */
-            margin-bottom: 10px;
-            font-size: 22px;
-        }
-        p {
-            font-size: 15px;
-            line-height: 1.6;
-            color: #666;
-            margin-bottom: 25px;
-        }
-        
-        /* 桌布預覽區排版 */
-        .preview-container {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            margin: 20px 0;
-        }
-        .preview-box {
-            flex: 1;
-            position: relative;
-            background: #eee;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #e0e0e0;
-            aspect-ratio: 9/16;
-        }
-        .preview-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .preview-label {
-            position: absolute;
-            bottom: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.6);
-            color: white;
-            padding: 4px 10px;
-            font-size: 11px;
-            border-radius: 20px;
-            white-space: nowrap;
-        }
-        
-        /* 隱藏款的模糊濾鏡效果 */
-        .locked-filter {
-            filter: blur(8px);
-            opacity: 0.7;
-        }
-        .lock-icon {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(45, 90, 39, 0.9);
-            color: white;
-            width: 40px;
-            height: 40px;
-            line-height: 40px;
-            border-radius: 50%;
-            font-size: 18px;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-        .btn {
-            background-color: #2d5a27;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            width: 100%;
-            box-shadow: 0 5px 15px rgba(45, 90, 39, 0.2);
-            transition: all 0.2s ease;
-        }
-        .btn:active {
-            transform: scale(0.98);
-        }
-        .success-box {
-            display: none;
-            animation: fadeIn 0.5s ease forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄 珍藏兩款冬日祝福 ❄️</title>
+  
+  <!-- 引入 LINE LIFF SDK -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  
+  <!-- 引入手機端 Debug 綠色主控台 (排查完畢後可隨時刪除此段 script) -->
+  <script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>
+  <script>
+    // 初始化手機版開發者工具
+    var vConsole = new window.VConsole();
+  </script>
+
+  <style>
+    :root {
+      --primary-color: #c0392b; /* 聖誕紅 */
+      --secondary-color: #27ae60; /* 郵局綠 */
+      --bg-color: #fcfbfa;
+      --text-color: #333333;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #c0392b;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* 溫馨文案區塊 */
+    .story-section {
+      font-size: 14px;
+      color: #555555;
+      line-height: 1.8;
+      text-align: left;
+      background: #faf8f5;
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--primary-color);
+      margin-bottom: 20px;
+      white-space: pre-line; /* 保留換行 */
+    }
+
+    .steps-title {
+      font-weight: bold;
+      color: var(--secondary-color);
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .wallpaper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #f8f9fa;
+      border-radius: 16px;
+      padding: 8px;
+      border: 1px solid #eee;
+    }
+
+    .img-container {
+      width: 100%;
+      aspect-ratio: 9/16;
+      border-radius: 12px;
+      background: #e9ecef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      background: rgba(0, 0, 0, 0.06);
+      color: #444;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-share {
+      background-color: var(--secondary-color);
+      box-shadow: 0 4px 12px rgba(39, 174, 96, 0.2);
+    }
+
+    .btn-share:hover {
+      background-color: #219653;
+    }
+
+    .btn-error {
+      background-color: var(--primary-color);
+      box-shadow: 0 4px 12px rgba(192, 57, 43, 0.2);
+    }
+
+    /* 載入狀態 */
+    #main-content {
+      display: none;
+    }
+
+    #loading-screen {
+      padding: 40px 0;
+      font-size: 16px;
+      color: #666;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid var(--secondary-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
-    <div class="card">
-        <!-- 初始分享任務畫面 -->
-        <div id="share-section">
-            <h2>🎄 解鎖聖誕暖心桌布 ❄️</h2>
-            <p>
-                「就業服務神隊友」冬日暖心禮物來囉！<br>
-                點擊下方按鈕，分享這份喜悅給 <strong>3 位 LINE 好友</strong>，即可立刻全自動解鎖無水印高清桌布！
-            </p>
-            <!-- 桌布預覽區 -->
-            <div class="preview-container">
-                <!-- 基本款 -->
-                <div class="preview-box">
-                    <img src="preview1.png" alt="基本款桌布">
-                    <div class="preview-label">基本款：2027神隊友</div>
-                </div>
-                <!-- 隱藏款 (預設帶有模糊和鎖頭) -->
-                <div class="preview-box" id="locked-preview-box">
-                    <img src="preview2.png" alt="隱藏款桌布" class="locked-filter" id="preview-blur-target">
-                    <div class="lock-icon" id="preview-lock-icon">🔒</div>
-                    <div class="preview-label" id="locked-label">分享解鎖：神隊友小女孩</div>
-                </div>
-            </div>
-            <!-- 修改按鈕：預設加上 disabled 並提示載入中，避免初始化前被點擊 -->
-            <button class="btn" id="share-btn" onclick="shareToFriends()" disabled style="background-color: #888; cursor: not-allowed; box-shadow: none;">
-                ⏳ 系統安全載入中...
-            </button>
-        </div>
 
-        <!-- 分享成功後，自動顯現的下載畫面 -->
-        <div id="success-section" class="success-box">
-            <h2 style="color: #c94c4c;">🎉 恭喜解鎖成功！</h2>
-            <p>
-                感謝您的熱情分享！❤️<br>
-                「就業服務神隊友」高清無水印桌布已經解鎖成功，點擊下方連結立刻下載！
-            </p>
-            <!-- 高清大圖下載連結 -->
-            <a href="https://wdagovtw-my.sharepoint.com/:f:/g/personal/sammiyang3_wda_gov_tw/IgAyi2e-S0d8Qp0IVJcH0iF7AUXJshcBIGPke9DF-Q1ZgE8?e=JfG5EH" target="_blank">
-                <button class="btn" style="background-color: #c94c4c; box-shadow: 0 5px 15px rgba(201, 76, 76, 0.2);">⬇️ 點我下載高清桌布</button>
-            </a>
+<div class="container">
+  <!-- 載入中畫面 -->
+  <div id="loading-screen">
+    <div class="spinner"></div>
+    <p>正在載入冬日祝福...</p>
+  </div>
+
+  <!-- 主程式畫面 -->
+  <div id="main-content">
+    <div class="title">🎄 珍藏兩款冬日祝福 ❄️</div>
+    
+    <!-- 故事與引導文案 -->
+    <div class="story-section">在這個有些涼意的季節，
+我們把最溫柔的陪伴，折疊成兩款手機桌布。
+
+一款是熱鬧溫馨的<b>「2027神隊友」</b>，
+一款是寧靜療癒的<b>「藏在土裡的光」</b>。
+
+不只溫暖自己的螢幕，
+也把這份微光，親手送給身邊重要的朋友。
+
+<p class="steps-title">🎁 暖心分享步驟：</p>❶ 點擊下方按鈕，進入活動分享。
+❷ 選擇 3 位 LINE 好友，送出你的冬日祝福。
+❸ 完成分享，即可一次收藏 2 款精緻手機桌布。</div>
+
+    <!-- 桌布預覽網格 (皆無鎖頭與遮罩) -->
+    <div class="wallpaper-grid">
+      <!-- 第一款 -->
+      <div class="card">
+        <div class="img-container">
+          <!-- 💡 這裡替換為您的「2027神隊友」圖片網址 -->
+          <img class="img-placeholder" src="https://picsum.photos/300/533?random=1" alt="2027神隊友">
         </div>
+        <div class="badge">溫馨款：2027神隊友</div>
+      </div>
+
+      <!-- 第二款 -->
+      <div class="card">
+        <div class="img-container">
+          <!-- 💡 這裡替換為您的「藏在土裡的光」圖片網址 -->
+          <img class="img-placeholder" src="https://picsum.photos/300/533?random=2" alt="藏在土裡的光">
+        </div>
+        <div class="badge">療癒款：藏在土裡的光</div>
+      </div>
     </div>
 
-    <script>
-        const shareBtn = document.getElementById("share-btn");
+    <!-- 主要功能按鈕（預設為錯誤提示，初始化成功後會自動更換） -->
+    <button id="action-btn" class="btn btn-error" onclick="reInitLIFF()">
+      ❌ 載入失敗，請於 LINE 內重新開啟
+    </button>
+  </div>
+</div>
 
-        // 1. 初始化 LIFF 專案
-        liff.init({ liffId: "2013042879-IszoDNLi" })
-            .then(() => {
-                console.log("LIFF 初始化成功");
-                
-                // 初始化成功後，啟用按鈕並恢復原本的樣式
-                shareBtn.removeAttribute("disabled");
-                shareBtn.style.backgroundColor = "#2d5a27";
-                shareBtn.style.cursor = "pointer";
-                shareBtn.style.boxShadow = "0 5px 15px rgba(45, 90, 39, 0.2)";
-                shareBtn.innerText = "🎁 挑選 3 位好友送禮";
+<script>
+  // 您的真實 LIFF ID
+  const MY_LIFF_ID = "2013042879-lszoDNLi"; 
 
-                // 自動判定：如果使用者是用外部瀏覽器開啟，做主動提示
-                if (!liff.isInClient()) {
-                    console.log("當前不在 LINE 內建瀏覽器中");
-                }
-            })
-            .catch((err) => {
-                console.error("LIFF 初始化失敗", err);
-                shareBtn.innerText = "❌ 載入失敗，請於 LINE 內重新開啟";
-                shareBtn.style.backgroundColor = "#c94c4c";
-            });
+  window.onload = function () {
+    initLIFF();
+  };
 
-        // 2. 執行分享邏輯
-        function shareToFriends() {
-            // 安全防守檢查：若未載入成功且不在 LINE client 內
-            if (!liff.isInClient()) {
-                alert("請務必在『手機 LINE App』內點擊本活動的 LIFF 連結（例如 https://liff.line.me/... 格式），才能順利執行分享及解鎖喔！");
-                return;
-            }
+  function initLIFF() {
+    console.log("正在初始化 LINE LIFF...");
+    liff.init({ liffId: MY_LIFF_ID })
+      .then(() => {
+        console.log("LIFF 初始化成功！");
+        
+        // 切換顯示狀態
+        document.getElementById("loading-screen").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
 
-            if (liff.isApiAvailable('shareTargetPicker')) {
-                liff.shareTargetPicker([
-                    {
-                        "type": "text",
-                        "text": "嗨！我剛剛領到了超美的新竹就業中心「就業服務神隊友」12 月聖誕限定桌布 🎄✨ 非常療癒！推薦給你～加入官方 LINE 輸入「聖誕快樂」也可以免費領取喔 🎁 👉 https://line.me/R/ti/p/@hs035343011"
-                    }
-                ], {
-                    minTargetCount: 3
-                })
-                .then((res) => {
-                    if (res) {
-                        // 分享成功！解鎖隱藏效果
-                        document.getElementById("preview-blur-target").classList.remove("locked-filter");
-                        document.getElementById("preview-lock-icon").style.display = "none";
-                        document.getElementById("locked-label").innerText = "解鎖成功：神隊友小女孩";
-                        
-                        // 1.5 秒後顯示下載大按鈕畫面
-                        setTimeout(() => {
-                            document.getElementById("share-section").style.display = "none";
-                            document.getElementById("success-section").style.display = "block";
-                        }, 1500);
-                    } else {
-                        // 使用者點開了分享視窗，但按了取消或沒有選滿 3 個人
-                        alert("分享已取消，需要成功分享給 3 位好友才能解鎖喔！");
-                    }
-                })
-                .catch((error) => {
-                    console.error("分享失敗:", error);
-                    alert("分享傳送失敗，請確認是否已授權 LINE 傳送訊息權限給此應用程式。");
-                });
-            } else {
-                // 如果 API 不可用，通常是 Developers 後台沒開權限
-                alert("目前無法啟用分享功能。請檢查 LINE Developers 後台是否已啟用「ShareTargetPicker」權限！");
-            }
+        // 偵測環境 (測試時不強行卡死)
+        if (!liff.isInClient()) {
+          console.warn("偵測到非 LINE App 環境開啟");
+          alert("提醒：您目前非使用 LINE 內建瀏覽器，分享功能（ShareTargetPicker）可能無法正常執行！");
         }
-    </script>
+
+        // 初始化成功，將底部按鈕更改為分享按鈕
+        setupShareButton();
+      })
+      .catch((error) => {
+        console.error("LIFF 初始化失敗：", error);
+        
+        // 隱藏載入中，秀出主介面
+        document.getElementById("loading-screen").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+
+        // 顯示按鈕為載入失敗，並在點擊時彈出詳細錯誤
+        const actionBtn = document.getElementById("action-btn");
+        actionBtn.className = "btn btn-error";
+        actionBtn.innerHTML = "❌ 載入失敗，請點此看詳細原因";
+        actionBtn.onclick = function() {
+          alert("【LIFF 初始化失敗詳細資訊】\n" + 
+                "Code: " + (error.code || "無") + "\n" +
+                "Message: " + (error.message || error) + "\n\n" +
+                "請檢查您的 LINE Developer 後台設定與 Endpoint URL。");
+        };
+      });
+  }
+
+  // 設定並啟動分享功能
+  function setupShareButton() {
+    const actionBtn = document.getElementById("action-btn");
+    actionBtn.className = "btn btn-share";
+    actionBtn.innerHTML = "🎁 一鍵分享好友 ‧ 收藏兩款壁紙";
+    actionBtn.onclick = handleShare;
+  }
+
+  // 執行 LINE 多人分享功能 (呼叫 ShareTargetPicker)
+  function handleShare() {
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
+    }
+
+    if (!liff.isApiAvailable('shareTargetPicker')) {
+      alert("抱歉，您的 LINE 版本不支援分享解鎖功能，請更新 LINE App！");
+      return;
+    }
+
+    // 發送給好友的 Flex Message (此處同步更新為您指定的行銷文案)
+    liff.shareTargetPicker([
+      {
+        type: "flex",
+        altText: "送你聖誕限定「就業服務神隊友」精美桌布！",
+        contents: {
+          type: "bubble",
+          body: {
+            type: "box",
+            layout: "vertical",
+            contents: [
+              {
+                type: "text",
+                text: "🎄 珍藏兩款冬日祝福 ❄️",
+                weight: "bold",
+                size: "lg",
+                color: "#c0392b"
+              },
+              {
+                type: "text",
+                text: "在這個有些涼意的季節，我們把最溫柔的陪伴，折疊成兩款手機壁紙。送給身邊重要的朋友！",
+                wrap: true,
+                margin: "md",
+                color: "#555555",
+                size: "sm"
+              },
+              {
+                type: "button",
+                style: "primary",
+                color: "#27ae60",
+                margin: "xl",
+                action: {
+                  type: "uri",
+                  label: "點擊開始分享領取",
+                  uri: "https://liff.line.me/" + MY_LIFF_ID
+                }
+              }
+            ]
+          }
+        }
+      }
+    ], {
+      isMultiple: true // 支援多位選擇
+    })
+    .then((res) => {
+      if (res) {
+        // 發送成功，全自動解鎖桌布下載！
+        alert("🎉 感謝分享冬日祝福！2款高清壁紙已為您準備妥當！");
+        showDownloadLinks();
+      } else {
+        alert("您取消了分享。分享給好友才可以收藏桌布喔！");
+      }
+    })
+    .catch((err) => {
+      console.error("分享發生錯誤：", err);
+      alert("分享失敗，原因: " + err.message);
+    });
+  }
+
+  // 分享成功後，將按鈕改為直接下載
+  function showDownloadLinks() {
+    const actionBtn = document.getElementById("action-btn");
+    actionBtn.className = "btn btn-share";
+    actionBtn.innerHTML = "💾 點我下載【2027神隊友】壁紙";
+    actionBtn.onclick = function() {
+      // 💡 點擊後，自動彈出第一張圖的高畫質下載原圖（請替換為您真實的圖片網址）
+      window.open("https://picsum.photos/1080/1920?random=1", "_blank");
+      
+      // 點完第一張後，提示下載第二張
+      setTimeout(() => {
+        if(confirm("是否要接著下載第二款【藏在土裡的光】高畫質手機桌布？")) {
+          window.open("https://picsum.photos/1080/1920?random=2", "_blank");
+        }
+      }, 1000);
+    };
+  }
+
+  // 點擊錯誤重新嘗試初始化
+  function reInitLIFF() {
+    document.getElementById("loading-screen").style.display = "block";
+    document.getElementById("main-content").style.display = "none";
+    initLIFF();
+  }
+</script>
+
 </body>
 </html>
