@@ -11,7 +11,6 @@
   <!-- 手機端 Debug 綠色主控台 (排查完畢後可隨時刪除此段 script) -->
   <script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>
   <script>
-    // 初始化手機版開發者工具
     var vConsole = new window.VConsole();
   </script>
 
@@ -72,7 +71,7 @@
       border-radius: 12px;
       border-left: 4px solid var(--primary-color);
       margin-bottom: 20px;
-      white-space: pre-line; /* 保留換行 */
+      white-space: pre-line;
     }
 
     .steps-title {
@@ -161,7 +160,6 @@
       box-shadow: 0 4px 12px rgba(192, 57, 43, 0.2);
     }
 
-    /* 載入狀態 */
     #main-content {
       display: none;
     }
@@ -217,7 +215,7 @@
 
 <p class="footer-quote">新竹就業中心，永遠是您求職路上最溫暖的神隊友。</p></div>
 
-    <!-- 桌布預覽網格 (已置入 Google Drive 圖片預覽) -->
+    <!-- 桌布預覽網格 -->
     <div class="wallpaper-grid">
       <!-- 封面款：2027神隊友 -->
       <div class="card">
@@ -247,13 +245,11 @@
   </div>
 </div>
 
-<script {nonce}>
+<script>
   // 您的真實 LIFF ID
   const MY_LIFF_ID = "2013042879-lszoDNLi"; 
 
   // Google 雲端硬碟檔案直接下載與開啟連結
-  const URL_WALLPAPER_1 = "https://drive.google.com/uc?export=download&id=1zNlSeZOusfCxnqUQeD9gM3inBkAPbJ4U"; // 封面款
-  const URL_WALLPAPER_2 = "https://drive.google.com/uc?export=download&id=168_P8irfIAJPtY8x0zqDWFo4_Nl3Zwdj"; // 1月份款
   const URL_FOLDER_ALL  = "https://drive.google.com/drive/folders/1OOU-GPTNSb8-vM6N9L890K_Yx27J1FM2?usp=sharing"; // 整個資料夾
 
   window.onload = function () {
@@ -312,8 +308,14 @@
       return;
     }
 
-    // 發送給好友的 Flex Message (同步為最新暖心文案)
+    // 發送給好友的多重訊息 (同時發送 [推薦文字] + [Flex 美觀圖卡])
     liff.shareTargetPicker([
+      // 1. 真實推薦文字 (置入您專屬的官方 LINE 連結與文案)
+      {
+        type: "text",
+        text: "嗨！我剛剛領到了超美的 12 月聖誕跨年限定桌布 🎄✨ 非常療癒！推薦給你～加入官方 LINE 輸入「聖誕快樂」也可以免費領取喔 🎁 👉 https://line.me/R/ti/p/%40hs035343011"
+      },
+      // 2. 官方精緻 Flex Message 圖卡
       {
         type: "flex",
         altText: "送你新竹就業中心精美冬日桌布！",
