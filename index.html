@@ -8,7 +8,7 @@
   <!-- 引入 LINE LIFF SDK -->
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   
-  <!-- 引入手機端 Debug 綠色主控台 (排查完畢後可隨時刪除此段 script) -->
+  <!-- 手機端 Debug 綠色主控台 (排查完畢後可隨時刪除此段 script) -->
   <script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>
   <script>
     // 初始化手機版開發者工具
@@ -18,7 +18,7 @@
   <style>
     :root {
       --primary-color: #c0392b; /* 聖誕紅 */
-      --secondary-color: #27ae60; /* 郵局綠 */
+      --secondary-color: #27ae60; /* 暖心綠 */
       --bg-color: #fcfbfa;
       --text-color: #333333;
     }
@@ -208,28 +208,30 @@
 ❷ 選擇 3 位 LINE 好友，送出你的冬日祝福。
 ❸ 完成分享，即可一次收藏 2 款精緻手機桌布。</div>
 
-    <!-- 桌布預覽網格 (皆無鎖頭與遮罩) -->
+    <!-- 桌布預覽網格 (已置入 Google Drive 圖片預覽) -->
     <div class="wallpaper-grid">
-      <!-- 第一款 -->
+      <!-- 封面款：2027神隊友 -->
       <div class="card">
         <div class="img-container">
-          <!-- 💡 這裡替換為您的「2027神隊友」圖片網址 -->
-          <img class="img-placeholder" src="https://picsum.photos/300/533?random=1" alt="2027神隊友">
+          <img class="img-placeholder" 
+               src="https://drive.google.com/thumbnail?id=1zNlSeZOusfCxnqUQeD9gM3inBkAPbJ4U&sz=w600" 
+               alt="2027神隊友">
         </div>
         <div class="badge">溫馨款：2027神隊友</div>
       </div>
 
-      <!-- 第二款 -->
+      <!-- 1月份款：藏在土裡的光 -->
       <div class="card">
         <div class="img-container">
-          <!-- 💡 這裡替換為您的「藏在土裡的光」圖片網址 -->
-          <img class="img-placeholder" src="https://picsum.photos/300/533?random=2" alt="藏在土裡的光">
+          <img class="img-placeholder" 
+               src="https://drive.google.com/thumbnail?id=168_P8irfIAJPtY8x0zqDWFo4_Nl3Zwdj&sz=w600" 
+               alt="藏在土裡的光">
         </div>
         <div class="badge">療癒款：藏在土裡的光</div>
       </div>
     </div>
 
-    <!-- 主要功能按鈕（預設為錯誤提示，初始化成功後會自動更換） -->
+    <!-- 主要功能按鈕 -->
     <button id="action-btn" class="btn btn-error" onclick="reInitLIFF()">
       ❌ 載入失敗，請於 LINE 內重新開啟
     </button>
@@ -239,6 +241,11 @@
 <script>
   // 您的真實 LIFF ID
   const MY_LIFF_ID = "2013042879-lszoDNLi"; 
+
+  // Google 雲端硬碟檔案直接下載與開啟連結
+  const URL_WALLPAPER_1 = "https://drive.google.com/uc?export=download&id=1zNlSeZOusfCxnqUQeD9gM3inBkAPbJ4U"; // 封面款
+  const URL_WALLPAPER_2 = "https://drive.google.com/uc?export=download&id=168_P8irfIAJPtY8x0zqDWFo4_Nl3Zwdj"; // 1月份款
+  const URL_FOLDER_ALL  = "https://drive.google.com/drive/folders/1OOU-GPTNSb8-vM6N9L890K_Yx27J1FM2?usp=sharing"; // 整個資料夾
 
   window.onload = function () {
     initLIFF();
@@ -250,27 +257,22 @@
       .then(() => {
         console.log("LIFF 初始化成功！");
         
-        // 切換顯示狀態
         document.getElementById("loading-screen").style.display = "none";
         document.getElementById("main-content").style.display = "block";
 
-        // 偵測環境 (測試時不強行卡死)
         if (!liff.isInClient()) {
           console.warn("偵測到非 LINE App 環境開啟");
           alert("提醒：您目前非使用 LINE 內建瀏覽器，分享功能（ShareTargetPicker）可能無法正常執行！");
         }
 
-        // 初始化成功，將底部按鈕更改為分享按鈕
         setupShareButton();
       })
       .catch((error) => {
         console.error("LIFF 初始化失敗：", error);
         
-        // 隱藏載入中，秀出主介面
         document.getElementById("loading-screen").style.display = "none";
         document.getElementById("main-content").style.display = "block";
 
-        // 顯示按鈕為載入失敗，並在點擊時彈出詳細錯誤
         const actionBtn = document.getElementById("action-btn");
         actionBtn.className = "btn btn-error";
         actionBtn.innerHTML = "❌ 載入失敗，請點此看詳細原因";
@@ -283,15 +285,13 @@
       });
   }
 
-  // 設定並啟動分享功能
   function setupShareButton() {
     const actionBtn = document.getElementById("action-btn");
     actionBtn.className = "btn btn-share";
-    actionBtn.innerHTML = "🎁 一鍵分享好友 ‧ 收藏兩款壁紙";
+    actionBtn.innerHTML = "🎁 一鍵分享好友 ‧ 收藏兩款桌布";
     actionBtn.onclick = handleShare;
   }
 
-  // 執行 LINE 多人分享功能 (呼叫 ShareTargetPicker)
   function handleShare() {
     if (!liff.isLoggedIn()) {
       liff.login();
@@ -303,7 +303,7 @@
       return;
     }
 
-    // 發送給好友的 Flex Message (此處同步更新為您指定的行銷文案)
+    // 發送給好友的 Flex Message
     liff.shareTargetPicker([
       {
         type: "flex",
@@ -323,7 +323,7 @@
               },
               {
                 type: "text",
-                text: "在這個有些涼意的季節，我們把最溫柔的陪伴，折疊成兩款手機壁紙。送給身邊重要的朋友！",
+                text: "在這個有些涼意的季節，我們把最溫柔的陪伴，折疊成兩款手機桌布。送給身邊重要的朋友！",
                 wrap: true,
                 margin: "md",
                 color: "#555555",
@@ -345,13 +345,12 @@
         }
       }
     ], {
-      isMultiple: true // 支援多位選擇
+      isMultiple: true
     })
     .then((res) => {
       if (res) {
-        // 發送成功，全自動解鎖桌布下載！
-        alert("🎉 感謝分享冬日祝福！2款高清壁紙已為您準備妥當！");
-        showDownloadLinks();
+        alert("🎉 感謝分享冬日祝福！2 款高畫質桌布已為您準備妥當！");
+        showDownloadOption();
       } else {
         alert("您取消了分享。分享給好友才可以收藏桌布喔！");
       }
@@ -362,25 +361,17 @@
     });
   }
 
-  // 分享成功後，將按鈕改為直接下載
-  function showDownloadLinks() {
+  // 分享成功後，按鈕引導前往雲端資料夾一次打包下載
+  function showDownloadOption() {
     const actionBtn = document.getElementById("action-btn");
     actionBtn.className = "btn btn-share";
-    actionBtn.innerHTML = "💾 點我下載【2027神隊友】壁紙";
+    actionBtn.innerHTML = "💾 前往雲端硬碟 ‧ 一一鍵下載 2 款桌布";
     actionBtn.onclick = function() {
-      // 💡 點擊後，自動彈出第一張圖的高畫質下載原圖（請替換為您真實的圖片網址）
-      window.open("https://picsum.photos/1080/1920?random=1", "_blank");
-      
-      // 點完第一張後，提示下載第二張
-      setTimeout(() => {
-        if(confirm("是否要接著下載第二款【藏在土裡的光】高畫質手機桌布？")) {
-          window.open("https://picsum.photos/1080/1920?random=2", "_blank");
-        }
-      }, 1000);
+      // 在手機端直接開啟 Google Drive 資料夾，使用者可自由選擇單張下載或全部下載
+      window.open(URL_FOLDER_ALL, "_blank");
     };
   }
 
-  // 點擊錯誤重新嘗試初始化
   function reInitLIFF() {
     document.getElementById("loading-screen").style.display = "block";
     document.getElementById("main-content").style.display = "none";
